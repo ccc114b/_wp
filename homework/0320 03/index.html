@@ -1,0 +1,398 @@
+<!DOCTYPE html> <!-- 宣告這份文件使用 HTML5 格式 -->
+<html lang="zh-TW"> <!-- 設定網頁語言為繁體中文 -->
+<head> <!-- head 區塊：放網頁設定、標題、CSS 樣式 -->
+  <meta charset="UTF-8"> <!-- 設定文字編碼為 UTF-8，避免中文亂碼 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- 讓網頁在手機與電腦上都能正常縮放 -->
+  <title>0320 作業筆記</title> <!-- 設定瀏覽器分頁上顯示的標題 -->
+
+  <style> <!-- CSS 樣式開始 -->
+
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap'); /* 匯入 Google 字體 Noto Sans TC */
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; } /* 清除所有元素預設邊距，並讓寬高計算更直觀 */
+
+    body { /* 設定整個網頁 body 的樣式 */
+      font-family: 'Noto Sans TC', 'Segoe UI', system-ui, sans-serif; /* 設定網頁主要字體 */
+      background-color: #FFF8EF; /* 設定背景顏色為淡奶油色 */
+      color: #5A5552; /* 設定主要文字顏色 */
+      line-height: 1.9; /* 設定行距，讓文字比較好閱讀 */
+      min-height: 100vh; /* 讓 body 最小高度等於整個視窗高度 */
+      position: relative; /* 讓內部絕對定位元素可以依照 body 定位 */
+      overflow-x: hidden; /* 隱藏水平捲軸，避免裝飾元素超出畫面 */
+    } /* body 樣式結束 */
+
+    body::before { /* 在 body 前面建立一層裝飾背景 */
+      content: ''; /* 偽元素必須有 content 才會顯示 */
+      position: fixed; /* 固定在畫面上，不會隨捲動移動 */
+      inset: 0; /* 上下左右都貼齊畫面 */
+      pointer-events: none; /* 不影響滑鼠點擊操作 */
+      z-index: 0; /* 放在最底層 */
+      background-image: radial-gradient(circle, #EBD7F5 1px, transparent 1px); /* 建立淡紫色圓點背景 */
+      background-size: 28px 28px; /* 設定圓點之間的距離 */
+      opacity: 0.5; /* 設定透明度 */
+    } /* body::before 結束 */
+
+    .deco { position: fixed; pointer-events: none; z-index: 0; opacity: 0.25; } /* 所有裝飾圖案的共用樣式 */
+    .deco-1 { top: 6%; left: 4%; font-size: 2.8rem; } /* 第一個裝飾的位置與大小 */
+    .deco-2 { top: 15%; right: 6%; font-size: 2.2rem; } /* 第二個裝飾的位置與大小 */
+    .deco-3 { bottom: 20%; left: 3%; font-size: 2rem; } /* 第三個裝飾的位置與大小 */
+    .deco-4 { bottom: 8%; right: 5%; font-size: 2.6rem; } /* 第四個裝飾的位置與大小 */
+    .deco-5 { top: 40%; left: 2%; font-size: 1.8rem; } /* 第五個裝飾的位置與大小 */
+    .deco-6 { top: 55%; right: 3%; font-size: 1.6rem; } /* 第六個裝飾的位置與大小 */
+    .deco-7 { bottom: 45%; left: 5%; font-size: 1.4rem; } /* 第七個裝飾的位置與大小 */
+    .deco-8 { top: 28%; right: 2%; font-size: 1.2rem; opacity: 0.18; } /* 第八個裝飾的位置、大小與透明度 */
+    .deco-9 { bottom: 35%; right: 8%; font-size: 1.2rem; opacity: 0.18; } /* 第九個裝飾的位置、大小與透明度 */
+
+    .squiggle { position: fixed; pointer-events: none; z-index: 0; opacity: 0.12; } /* 手繪線條裝飾的共用樣式 */
+    .squiggle svg { width: 120px; height: 24px; } /* 設定手繪線條 SVG 的大小 */
+    .sq-1 { top: 12%; left: 12%; transform: rotate(-5deg); } /* 第一條手繪線的位置與旋轉角度 */
+    .sq-2 { bottom: 18%; right: 10%; transform: rotate(3deg); } /* 第二條手繪線的位置與旋轉角度 */
+    .sq-3 { top: 50%; left: 1%; transform: rotate(-90deg); } /* 第三條手繪線的位置與旋轉角度 */
+    .sq-3 svg { width: 24px; height: 100px; } /* 調整第三條手繪線的 SVG 尺寸 */
+    .sq-4 { bottom: 5%; left: 25%; transform: rotate(-2deg); } /* 第四條手繪線的位置與旋轉角度 */
+
+    .container { /* 網頁主要內容容器 */
+      position: relative; /* 讓內容可以疊在背景裝飾上方 */
+      z-index: 1; /* 放在裝飾背景上面 */
+      max-width: 820px; /* 限制內容最大寬度 */
+      margin: 0 auto; /* 讓容器水平置中 */
+      padding: 2rem 1.5rem 3rem; /* 設定內距：上、左右、下 */
+    } /* container 結束 */
+
+    .header { /* 頁首區塊樣式 */
+      text-align: center; /* 文字置中 */
+      margin-bottom: 2.8rem; /* 與下方內容保持距離 */
+      position: relative; /* 方便後續裝飾線定位 */
+    } /* header 結束 */
+
+    .header-icon { /* 頁首書本 icon 樣式 */
+      font-size: 2.4rem; /* 設定 icon 大小 */
+      margin-bottom: 0.6rem; /* 與標題保持距離 */
+      display: block; /* 讓 icon 獨佔一行 */
+    } /* header-icon 結束 */
+
+    h1 { /* 主標題樣式 */
+      font-size: 2rem; /* 設定標題大小 */
+      font-weight: 700; /* 設定文字粗細 */
+      color: #4A3F3A; /* 設定標題顏色 */
+      letter-spacing: 0.05em; /* 增加字距 */
+    } /* h1 結束 */
+
+    .header::after { /* 在頁首下方新增一條彩色裝飾線 */
+      content: ''; /* 偽元素需要 content */
+      display: block; /* 讓裝飾線獨佔一行 */
+      width: 70px; /* 設定線條寬度 */
+      height: 4px; /* 設定線條高度 */
+      background: linear-gradient(90deg, #F8C8DC, #DCC7F2, #B8E6D1); /* 設定粉紫綠漸層 */
+      border-radius: 4px; /* 讓線條邊角變圓 */
+      margin: 0.8rem auto 0; /* 讓線條置中並與標題保持距離 */
+    } /* header::after 結束 */
+
+    .subtitle { /* 副標題樣式 */
+      font-size: 0.9rem; /* 設定副標題字體大小 */
+      color: #A99A96; /* 設定副標題顏色 */
+      margin-top: 0.5rem; /* 與主標題保持距離 */
+      letter-spacing: 0.08em; /* 增加字距 */
+    } /* subtitle 結束 */
+
+    .notebook-bg { /* 筆記本橫線背景 */
+      position: fixed; /* 固定在畫面上 */
+      inset: 0; /* 讓背景鋪滿整個畫面 */
+      pointer-events: none; /* 不影響使用者點擊 */
+      z-index: 0; /* 放在底層 */
+      opacity: 0.08; /* 設定橫線透明度 */
+      background-image: repeating-linear-gradient(transparent, transparent 31px, #DCC7F2 31px, #DCC7F2 32px); /* 建立重複橫線效果 */
+    } /* notebook-bg 結束 */
+
+    .card { /* 卡片區塊樣式 */
+      position: relative; /* 讓便利貼角標可以定位在卡片上 */
+      background: rgba(255, 255, 255, 0.8); /* 設定半透明白色背景 */
+      backdrop-filter: blur(4px); /* 背景模糊效果 */
+      -webkit-backdrop-filter: blur(4px); /* Safari 瀏覽器支援背景模糊 */
+      border: 1.5px solid #EBD7F5; /* 設定淡紫色邊框 */
+      border-radius: 22px; /* 設定卡片圓角 */
+      padding: 1.8rem 2rem; /* 設定卡片內距 */
+      margin-bottom: 1.8rem; /* 卡片之間的距離 */
+      box-shadow: 0 4px 16px rgba(220, 199, 242, 0.18), 0 1px 4px rgba(74, 63, 58, 0.04); /* 設定卡片陰影 */
+      transition: transform 0.25s ease, box-shadow 0.25s ease; /* 設定滑鼠移入動畫 */
+    } /* card 結束 */
+
+    .card:hover { /* 滑鼠移到卡片上時的效果 */
+      transform: translateY(-5px); /* 卡片向上浮起 */
+      box-shadow: 0 10px 32px rgba(220, 199, 242, 0.28), 0 4px 12px rgba(74, 63, 58, 0.06); /* 加深陰影 */
+    } /* card:hover 結束 */
+
+    .card-tab { /* 卡片上方便利貼角標 */
+      position: absolute; /* 絕對定位在卡片內 */
+      top: -1px; /* 貼近卡片上緣 */
+      left: 2rem; /* 從左邊往右 2rem */
+      padding: 0.3rem 1rem 0.4rem; /* 設定角標內距 */
+      border-radius: 0 0 12px 12px; /* 只讓下方兩角變圓 */
+      font-size: 0.7rem; /* 設定角標文字大小 */
+      font-weight: 500; /* 設定角標文字粗細 */
+      letter-spacing: 0.05em; /* 增加角標字距 */
+      color: #fff; /* 設定角標文字為白色 */
+    } /* card-tab 結束 */
+
+    .card-tab.pink { background: linear-gradient(135deg, #F8C8DC, #F5A8C0); } /* 粉色角標 */
+    .card-tab.purple { background: linear-gradient(135deg, #DCC7F2, #C9A9E8); } /* 紫色角標 */
+    .card-tab.green { background: linear-gradient(135deg, #B8E6D1, #8FD9B8); } /* 綠色角標 */
+    .card-tab.yellow { background: linear-gradient(135deg, #FFE9A7, #FFDF7E); color: #5A5552; } /* 黃色角標，文字改深色 */
+
+    .card h2 { /* 卡片內的小標題 */
+      font-size: 1.25rem; /* 設定小標題大小 */
+      font-weight: 600; /* 設定小標題粗細 */
+      color: #4A3F3A; /* 設定小標題顏色 */
+      margin-bottom: 0.8rem; /* 與下方內容保持距離 */
+      padding-top: 0.3rem; /* 避免和角標太靠近 */
+    } /* card h2 結束 */
+
+    .card p { /* 卡片內段落文字 */
+      font-size: 0.95rem; /* 設定段落字體大小 */
+      color: #5A5552; /* 設定段落文字顏色 */
+      margin-bottom: 0.5rem; /* 段落下方留白 */
+    } /* card p 結束 */
+
+    .card ul { /* 卡片內清單 */
+      padding-left: 1.4rem; /* 讓項目符號往右縮排 */
+      margin: 0.5rem 0; /* 設定清單上下距離 */
+    } /* card ul 結束 */
+
+    .card ul li { /* 清單項目 */
+      font-size: 0.95rem; /* 設定清單文字大小 */
+      margin-bottom: 0.3rem; /* 清單項目之間的距離 */
+      color: #5A5552; /* 設定清單文字顏色 */
+    } /* card ul li 結束 */
+
+    .card ul li::marker { color: #F8C8DC; } /* 設定清單項目符號顏色為粉色 */
+
+    .card code { /* 行內程式碼樣式 */
+      font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace; /* 設定程式碼字體 */
+      font-size: 0.85rem; /* 設定程式碼文字大小 */
+      background: rgba(248, 200, 220, 0.15); /* 設定淡粉色背景 */
+      padding: 0.15em 0.5em; /* 設定程式碼內距 */
+      border-radius: 6px; /* 設定程式碼背景圓角 */
+      color: #4A3F3A; /* 設定程式碼文字顏色 */
+    } /* card code 結束 */
+
+    pre { /* 程式碼區塊樣式 */
+      background: rgba(74, 63, 58, 0.06); /* 設定程式碼區塊背景 */
+      border: 1px solid #EBD7F5; /* 設定程式碼區塊邊框 */
+      border-radius: 14px; /* 設定程式碼區塊圓角 */
+      padding: 1rem 1.3rem; /* 設定程式碼區塊內距 */
+      overflow-x: auto; /* 程式碼太長時可以水平捲動 */
+      font-size: 0.88rem; /* 設定程式碼區塊文字大小 */
+      margin: 0.8rem 0; /* 設定程式碼區塊上下距離 */
+    } /* pre 結束 */
+
+    pre code { /* pre 裡面的 code 樣式 */
+      background: none; /* 移除行內 code 的背景 */
+      padding: 0; /* 移除行內 code 的內距 */
+      border-radius: 0; /* 移除圓角 */
+      color: #4A3F3A; /* 設定程式碼文字顏色 */
+    } /* pre code 結束 */
+
+    .output { /* 輸出結果框 */
+      background: rgba(184, 230, 209, 0.15); /* 設定淡綠色背景 */
+      border: 1px solid #B8E6D1; /* 設定淡綠色邊框 */
+      border-radius: 12px; /* 設定圓角 */
+      padding: 0.8rem 1.2rem; /* 設定內距 */
+      margin: 0.8rem 0 0.5rem; /* 設定外距 */
+      font-family: 'JetBrains Mono', 'Consolas', monospace; /* 設定輸出框字體 */
+      font-size: 0.88rem; /* 設定輸出框文字大小 */
+      color: #4A3F3A; /* 設定輸出框文字顏色 */
+      display: flex; /* 使用 flex 排版 */
+      align-items: center; /* 讓內容垂直置中 */
+      gap: 0.5rem; /* 設定圖示和文字之間的距離 */
+    } /* output 結束 */
+
+    .output::before { /* 在輸出框前面加一個播放符號 */
+      content: '▶'; /* 顯示播放圖示 */
+      color: #B8E6D1; /* 設定圖示顏色 */
+      font-size: 0.8rem; /* 設定圖示大小 */
+    } /* output::before 結束 */
+
+    .tag { /* 小標籤樣式 */
+      display: inline-block; /* 讓標籤可以設定寬高與內距 */
+      background: linear-gradient(135deg, rgba(248, 200, 220, 0.25), rgba(220, 199, 242, 0.25)); /* 設定粉紫漸層背景 */
+      color: #4A3F3A; /* 設定標籤文字顏色 */
+      padding: 0.15rem 0.8rem; /* 設定標籤內距 */
+      border-radius: 30px; /* 設定膠囊形狀圓角 */
+      font-size: 0.78rem; /* 設定標籤文字大小 */
+      font-weight: 500; /* 設定標籤文字粗細 */
+      margin: 0.15rem 0.25rem; /* 設定標籤間距 */
+      border: 1px solid rgba(235, 215, 245, 0.6); /* 設定淡紫色邊框 */
+    } /* tag 結束 */
+
+    .btn-group { /* 按鈕群組 */
+      display: flex; /* 使用 flex 排版按鈕 */
+      flex-wrap: wrap; /* 空間不足時自動換行 */
+      gap: 0.8rem; /* 按鈕之間的距離 */
+      margin: 1.2rem 0 0.5rem; /* 設定按鈕群組外距 */
+    } /* btn-group 結束 */
+
+    .btn { /* 按鈕樣式 */
+      display: inline-flex; /* 讓按鈕內容可以水平排列 */
+      align-items: center; /* 讓按鈕內文字與 icon 垂直置中 */
+      gap: 0.4rem; /* 設定 icon 和文字距離 */
+      padding: 0.5rem 1.5rem; /* 設定按鈕內距 */
+      border: none; /* 移除按鈕邊框 */
+      border-radius: 50px; /* 設定膠囊形狀按鈕 */
+      font-family: 'Noto Sans TC', sans-serif; /* 設定按鈕字體 */
+      font-size: 0.85rem; /* 設定按鈕文字大小 */
+      font-weight: 500; /* 設定按鈕文字粗細 */
+      color: #fff; /* 設定按鈕文字顏色為白色 */
+      background: linear-gradient(135deg, #F8C8DC, #DCC7F2); /* 設定粉紫漸層背景 */
+      box-shadow: 0 3px 10px rgba(248, 200, 220, 0.3); /* 設定按鈕陰影 */
+      cursor: default; /* 滑鼠移上去不顯示可點擊手型 */
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease; /* 設定動畫效果 */
+      text-decoration: none; /* 移除文字底線 */
+    } /* btn 結束 */
+
+    .btn:hover { /* 滑鼠移到按鈕上時 */
+      transform: translateY(-2px); /* 按鈕稍微往上移動 */
+      box-shadow: 0 6px 18px rgba(248, 200, 220, 0.4); /* 加強陰影 */
+      filter: brightness(1.05); /* 讓按鈕稍微變亮 */
+    } /* btn:hover 結束 */
+
+    .btn:active { transform: translateY(0); } /* 按下按鈕時回到原本位置 */
+
+    .btn.green { /* 綠色按鈕 */
+      background: linear-gradient(135deg, #B8E6D1, #8FD9B8); /* 設定綠色漸層 */
+      box-shadow: 0 3px 10px rgba(184, 230, 209, 0.3); /* 設定綠色陰影 */
+    } /* btn.green 結束 */
+
+    .btn.green:hover { box-shadow: 0 6px 18px rgba(184, 230, 209, 0.4); } /* 綠色按鈕滑鼠移入時加強陰影 */
+
+    .btn.yellow { /* 黃色按鈕 */
+      background: linear-gradient(135deg, #FFE9A7, #FFDF7E); /* 設定黃色漸層背景 */
+      color: #4A3F3A; /* 黃色背景較亮，所以文字改深色 */
+      box-shadow: 0 3px 10px rgba(255, 233, 167, 0.3); /* 設定黃色陰影 */
+    } /* btn.yellow 結束 */
+
+    .btn.yellow:hover { box-shadow: 0 6px 18px rgba(255, 233, 167, 0.4); } /* 黃色按鈕滑鼠移入時加強陰影 */
+
+    .btn .icon { font-size: 1rem; } /* 設定按鈕內 icon 的大小 */
+
+    .footer { /* 頁尾區塊 */
+      text-align: center; /* 文字置中 */
+      margin-top: 3.5rem; /* 與上方內容保持距離 */
+      padding-top: 1.5rem; /* 頁尾上方內距 */
+      border-top: 1.5px dashed rgba(220, 199, 242, 0.4); /* 頁尾上方虛線 */
+      color: #A99A96; /* 設定頁尾文字顏色 */
+      font-size: 0.8rem; /* 設定頁尾文字大小 */
+      letter-spacing: 0.05em; /* 增加字距 */
+    } /* footer 結束 */
+
+    .footer-stars { font-size: 0.7rem; letter-spacing: 0.3em; margin-top: 0.3rem; } /* 頁尾星星裝飾樣式 */
+
+    @media (max-width: 600px) { /* 當螢幕寬度小於 600px 時，套用手機版樣式 */
+      .container { padding: 1.2rem 1rem 2rem; } /* 手機版容器內距縮小 */
+      h1 { font-size: 1.6rem; } /* 手機版標題縮小 */
+      .card { padding: 1.3rem 1.2rem; border-radius: 18px; } /* 手機版卡片縮小內距與圓角 */
+      .card-tab { left: 1.2rem; } /* 手機版角標往左靠一點 */
+      .deco { display: none; } /* 手機版隱藏裝飾符號，避免畫面太擠 */
+      .squiggle { display: none; } /* 手機版隱藏手繪線條 */
+    } /* media query 結束 */
+
+  </style> <!-- CSS 樣式結束 -->
+</head> <!-- head 區塊結束 -->
+
+<body> <!-- body 區塊：放網頁真正會顯示的內容 -->
+
+  <div class="notebook-bg"></div> <!-- 顯示筆記本橫線背景 -->
+
+  <div class="deco deco-1">&#10022;</div> <!-- 第一個星星裝飾 -->
+  <div class="deco deco-2">&#9829;</div> <!-- 第二個愛心裝飾 -->
+  <div class="deco deco-3">&#10022;</div> <!-- 第三個星星裝飾 -->
+  <div class="deco deco-4">&#9829;</div> <!-- 第四個愛心裝飾 -->
+  <div class="deco deco-5">&#9733;</div> <!-- 第五個星星裝飾 -->
+  <div class="deco deco-6">&#9733;</div> <!-- 第六個星星裝飾 -->
+  <div class="deco deco-7">&#10022;</div> <!-- 第七個星星裝飾 -->
+  <div class="deco deco-8">&#9829;</div> <!-- 第八個愛心裝飾 -->
+  <div class="deco deco-9">&#9733;</div> <!-- 第九個星星裝飾 -->
+
+  <div class="squiggle sq-1"> <!-- 第一條手繪線條容器 -->
+    <svg viewBox="0 0 120 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <!-- 建立 SVG 畫布 -->
+      <path d="M2 12 Q20 2, 38 12 T74 12 T110 12" stroke="#DCC7F2" stroke-width="2" stroke-linecap="round"/> <!-- 畫出淡紫色波浪線 -->
+    </svg> <!-- SVG 結束 -->
+  </div> <!-- 第一條手繪線條容器結束 -->
+
+  <div class="squiggle sq-2"> <!-- 第二條手繪線條容器 -->
+    <svg viewBox="0 0 120 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <!-- 建立 SVG 畫布 -->
+      <path d="M2 12 Q20 22, 38 12 T74 12 T110 12" stroke="#F8C8DC" stroke-width="2" stroke-linecap="round"/> <!-- 畫出粉色波浪線 -->
+    </svg> <!-- SVG 結束 -->
+  </div> <!-- 第二條手繪線條容器結束 -->
+
+  <div class="squiggle sq-3"> <!-- 第三條手繪線條容器 -->
+    <svg viewBox="0 0 24 120" fill="none" xmlns="http://www.w3.org/2000/svg"> <!-- 建立直向 SVG 畫布 -->
+      <path d="M12 2 Q2 20, 12 38 T12 74 T12 110" stroke="#FFE9A7" stroke-width="2" stroke-linecap="round"/> <!-- 畫出黃色直向波浪線 -->
+    </svg> <!-- SVG 結束 -->
+  </div> <!-- 第三條手繪線條容器結束 -->
+
+  <div class="squiggle sq-4"> <!-- 第四條手繪線條容器 -->
+    <svg viewBox="0 0 120 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <!-- 建立 SVG 畫布 -->
+      <path d="M2 12 Q20 2, 38 12 T74 12 T110 12" stroke="#B8E6D1" stroke-width="2" stroke-linecap="round"/> <!-- 畫出綠色波浪線 -->
+    </svg> <!-- SVG 結束 -->
+  </div> <!-- 第四條手繪線條容器結束 -->
+
+  <div class="container"> <!-- 主要內容容器開始 -->
+
+    <div class="header"> <!-- 頁首區塊開始 -->
+      <span class="header-icon">&#128214;</span> <!-- 顯示書本 icon -->
+      <h1>0320 作業筆記</h1> <!-- 顯示網頁主標題 -->
+      <p class="subtitle">&#10022; 網頁設計課程 &#10022;</p> <!-- 顯示副標題 -->
+    </div> <!-- 頁首區塊結束 -->
+
+    <div class="card"> <!-- 第一張卡片開始 -->
+      <div class="card-tab pink">&#128221; NOTE</div> <!-- 粉色角標，表示筆記區 -->
+      <h2>&#128204; 作業概要</h2> <!-- 卡片標題 -->
+      <p>使用 <span class="tag">opencode</span> <span class="tag">ChatGPT</span> 協助完成作業</p> <!-- 顯示作業概要與標籤 -->
+      <div class="btn-group"> <!-- 按鈕群組開始 -->
+        <span class="btn"><span class="icon">&#10022;</span> 開始學習</span> <!-- 第一個裝飾按鈕 -->
+        <span class="btn green"><span class="icon">&#9997;</span> 編輯筆記</span> <!-- 第二個綠色裝飾按鈕 -->
+      </div> <!-- 按鈕群組結束 -->
+    </div> <!-- 第一張卡片結束 -->
+
+    <div class="card"> <!-- 第二張卡片開始 -->
+      <div class="card-tab purple">&#128193; FILES</div> <!-- 紫色角標，表示檔案區 -->
+      <h2>&#128452; 檔案列表</h2> <!-- 卡片標題 -->
+      <ul> <!-- 無序清單開始 -->
+        <li><code>0320 03.md</code> — 作業說明</li> <!-- 第一個檔案項目 -->
+        <li><code>hello.js</code> — JavaScript 練習</li> <!-- 第二個檔案項目 -->
+        <li><code>index.html</code> — 本頁面（整理筆記）</li> <!-- 第三個檔案項目 -->
+      </ul> <!-- 無序清單結束 -->
+    </div> <!-- 第二張卡片結束 -->
+
+    <div class="card"> <!-- 第三張卡片開始 -->
+      <div class="card-tab green">&#128187; CODE</div> <!-- 綠色角標，表示程式碼區 -->
+      <h2>&#128214; hello.js</h2> <!-- 卡片標題 -->
+      <p>簡單的 JS 輸出練習：</p> <!-- 說明這段程式碼的用途 -->
+      <pre><code>console.log("Hello,你好")</code></pre> <!-- 顯示 JavaScript 程式碼 -->
+      <div class="output">Hello,你好</div> <!-- 顯示程式執行後的輸出結果 -->
+      <p style="margin-top: 0.6rem; font-size: 0.9rem; color: #5A5552;"> <!-- 額外說明文字，使用行內 CSS 設定樣式 -->
+        練習 <strong>console.log()</strong> 基本語法，輸出中英文混合字串。 <!-- 說明 console.log 的功能 -->
+      </p> <!-- 額外說明段落結束 -->
+      <div class="btn-group"> <!-- 按鈕群組開始 -->
+        <span class="btn yellow"><span class="icon">&#9654;</span> 執行程式</span> <!-- 黃色裝飾按鈕 -->
+      </div> <!-- 按鈕群組結束 -->
+    </div> <!-- 第三張卡片結束 -->
+
+    <div class="card"> <!-- 第四張卡片開始 -->
+      <div class="card-tab pink">&#128736; TOOLS</div> <!-- 粉色角標，表示工具區 -->
+      <h2>&#128295; 使用的工具</h2> <!-- 卡片標題 -->
+      <ul> <!-- 工具清單開始 -->
+        <li><strong>opencode</strong> — AI 輔助程式開發工具</li> <!-- 第一個工具說明 -->
+        <li><strong>ChatGPT</strong> — 問答與程式碼生成</li> <!-- 第二個工具說明 -->
+      </ul> <!-- 工具清單結束 -->
+    </div> <!-- 第四張卡片結束 -->
+
+    <div class="footer"> <!-- 頁尾區塊開始 -->
+      <p>網頁設計課程 — 0320 作業</p> <!-- 顯示頁尾文字 -->
+      <p class="footer-stars">&#10022; &#9829; &#10022; &#9829; &#10022;</p> <!-- 顯示頁尾星星與愛心裝飾 -->
+    </div> <!-- 頁尾區塊結束 -->
+
+  </div> <!-- 主要內容容器結束 -->
+
+</body> <!-- body 區塊結束 -->
+</html> <!-- HTML 文件結束 -->

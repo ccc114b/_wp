@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>0417 筆記 — JavaScript 基礎概念</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background-color: #FFF8EF;
+      color: #5A5552;
+      line-height: 1.8;
+      padding: 2rem 1rem;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(248,200,220,0.10) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(220,199,242,0.10) 0%, transparent 50%),
+        radial-gradient(circle at 50% 80%, rgba(184,230,209,0.08) 0%, transparent 50%);
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 15% 22%, rgba(184,230,209,0.25) 50%, transparent 50%),
+        radial-gradient(2px 2px at 38% 10%, rgba(248,200,220,0.20) 50%, transparent 50%),
+        radial-gradient(2px 2px at 55% 35%, rgba(220,199,242,0.20) 50%, transparent 50%),
+        radial-gradient(2px 2px at 72% 18%, rgba(184,230,209,0.20) 50%, transparent 50%),
+        radial-gradient(2px 2px at 85% 42%, rgba(248,200,220,0.20) 50%, transparent 50%),
+        radial-gradient(2px 2px at 10% 65%, rgba(220,199,242,0.20) 50%, transparent 50%),
+        radial-gradient(2px 2px at 45% 75%, rgba(184,230,209,0.20) 50%, transparent 50%),
+        radial-gradient(2px 2px at 30% 88%, rgba(248,200,220,0.20) 50%, transparent 50%),
+        radial-gradient(2px 2px at 65% 92%, rgba(220,199,242,0.20) 50%, transparent 50%),
+        radial-gradient(2px 2px at 90% 70%, rgba(184,230,209,0.20) 50%, transparent 50%),
+        radial-gradient(2px 2px at 5% 40%, rgba(255,233,167,0.20) 50%, transparent 50%),
+        radial-gradient(2px 2px at 92% 5%, rgba(255,233,167,0.20) 50%, transparent 50%),
+        radial-gradient(3px 3px at 48% 50%, rgba(255,233,167,0.12) 50%, transparent 50%);
+      background-size: 60px 60px;
+    }
+
+    /* 星星裝飾 */
+    .deco-star {
+      position: fixed;
+      z-index: 0;
+      pointer-events: none;
+      color: rgba(248,200,220,0.20);
+      font-size: 1.2rem;
+      user-select: none;
+    }
+    .deco-star:nth-child(1) { top: 8%; left: 5%; }
+    .deco-star:nth-child(2) { top: 15%; right: 8%; font-size: 0.9rem; color: rgba(220,199,242,0.18); }
+    .deco-star:nth-child(3) { bottom: 12%; left: 10%; font-size: 1rem; color: rgba(184,230,209,0.18); }
+    .deco-star:nth-child(4) { top: 45%; right: 4%; font-size: 0.8rem; color: rgba(255,233,167,0.18); }
+    .deco-star:nth-child(5) { bottom: 30%; left: 3%; font-size: 1.1rem; color: rgba(248,200,220,0.15); }
+
+    /* 雲朵裝飾 */
+    .deco-cloud {
+      position: fixed;
+      z-index: 0;
+      pointer-events: none;
+      font-size: 2.5rem;
+      opacity: 0.07;
+      user-select: none;
+    }
+    .deco-cloud:nth-child(6) { top: 5%; right: 12%; }
+    .deco-cloud:nth-child(7) { bottom: 8%; left: 5%; font-size: 2rem; }
+
+    /* 便利貼裝飾 */
+    .deco-note {
+      position: fixed;
+      z-index: 0;
+      pointer-events: none;
+      font-size: 1.6rem;
+      opacity: 0.06;
+      user-select: none;
+      transform: rotate(-8deg);
+    }
+    .deco-note:nth-child(8) { top: 30%; right: 3%; }
+    .deco-note:nth-child(9) { bottom: 20%; left: 2%; transform: rotate(5deg); }
+
+    /* 愛心裝飾 */
+    .deco-heart {
+      position: fixed;
+      z-index: 0;
+      pointer-events: none;
+      font-size: 1rem;
+      opacity: 0.12;
+      user-select: none;
+    }
+    .deco-heart:nth-child(10) { top: 22%; left: 12%; color: rgba(248,200,220,0.30); }
+    .deco-heart:nth-child(11) { bottom: 40%; right: 6%; font-size: 0.8rem; color: rgba(220,199,242,0.25); }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== Header ===== */
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding: 2.5rem 2rem 2rem;
+      position: relative;
+    }
+    header::after {
+      content: '✎';
+      position: absolute;
+      right: 10%;
+      top: 10%;
+      font-size: 1.8rem;
+      color: rgba(220,199,242,0.15);
+      transform: rotate(10deg);
+    }
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #4A3F3A;
+    }
+    header h1::before {
+      content: '📘 ';
+    }
+    header p {
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+      color: #8A8582;
+    }
+    header a {
+      color: #DCC7F2;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    header a:hover {
+      color: #F8C8DC;
+      text-decoration: underline;
+    }
+
+    /* ===== Notebook paper lines ===== */
+    .paper-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        repeating-linear-gradient(
+          transparent,
+          transparent 27px,
+          rgba(220,199,242,0.06) 27px,
+          rgba(220,199,242,0.06) 28px
+        );
+    }
+
+    /* ===== Cards ===== */
+    .card {
+      background: rgba(255,255,255,0.80);
+      backdrop-filter: blur(2px);
+      border-radius: 20px;
+      border: 1.5px solid #EBD7F5;
+      box-shadow:
+        0 4px 16px rgba(235,215,245,0.20),
+        0 2px 6px rgba(235,215,245,0.10);
+      margin-bottom: 1.8rem;
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.28s cubic-bezier(.22,.61,.36,1), box-shadow 0.28s cubic-bezier(.22,.61,.36,1);
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #F8C8DC, #DCC7F2, #B8E6D1);
+      border-radius: 20px 20px 0 0;
+      opacity: 0.6;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow:
+        0 12px 32px rgba(235,215,245,0.30),
+        0 4px 12px rgba(235,215,245,0.15);
+    }
+
+    /* 便利貼角標 */
+    .card::after {
+      content: '';
+      position: absolute;
+      top: -1px;
+      right: 20px;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0 18px 18px 0;
+      border-color: transparent #FFF8EF transparent transparent;
+      opacity: 0.5;
+    }
+
+    .card-header {
+      padding: 1.1rem 1.5rem 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      position: relative;
+    }
+    .card-header .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px; height: 30px;
+      background: linear-gradient(135deg, #F8C8DC, #DCC7F2);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      border-radius: 10px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(248,200,220,0.30);
+    }
+    .card-header .tag {
+      font-size: 0.72rem;
+      background: rgba(220,199,242,0.20);
+      color: #9A87B0;
+      padding: 3px 12px;
+      border-radius: 99px;
+      font-weight: 500;
+      margin-left: auto;
+      border: 1px solid rgba(220,199,242,0.25);
+      white-space: nowrap;
+    }
+    .card-header h2 {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: #4A3F3A;
+    }
+
+    .card-body {
+      padding: 0.25rem 1.5rem 1.25rem;
+    }
+    .card-body p {
+      margin-bottom: 0.75rem;
+      color: #5A5552;
+    }
+    .card-body p:last-child {
+      margin-bottom: 0;
+    }
+    .card-body code {
+      background: rgba(220,199,242,0.15);
+      color: #8A75A8;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.88em;
+    }
+
+    /* ===== Code blocks ===== */
+    pre {
+      background: rgba(74,63,58,0.06);
+      border: 1px solid rgba(220,199,242,0.20);
+      border-left: 3px solid #DCC7F2;
+      color: #4A3F3A;
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      overflow-x: auto;
+      tab-size: 2;
+      font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+      margin-top: 0.75rem;
+      position: relative;
+    }
+    pre::before {
+      content: '✏️';
+      position: absolute;
+      top: 6px;
+      right: 10px;
+      font-size: 0.75rem;
+      opacity: 0.3;
+    }
+    pre .kw { color: #B8A0D0; font-weight: 600; }
+    pre .fn { color: #88B8D8; }
+    pre .str { color: #6EC8A8; }
+    pre .cm { color: #A8A4A0; font-style: italic; }
+    pre .num { color: #E8C56A; }
+    pre .obj { color: #E89AB8; }
+
+    /* ===== Footer ===== */
+    footer {
+      text-align: center;
+      color: #B0AAA6;
+      font-size: 0.85rem;
+      margin-top: 3rem;
+      padding: 2rem 0;
+      position: relative;
+    }
+    footer::before {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #F8C8DC, #DCC7F2, #B8E6D1);
+      border-radius: 99px;
+      margin: 0 auto 1.2rem;
+      opacity: 0.5;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 600px) {
+      body { padding: 1.2rem 0.8rem; }
+      header h1 { font-size: 1.5rem; }
+      .card-header { flex-wrap: wrap; }
+      .card-header .tag { margin-left: 0; }
+      .card-body { padding: 0.25rem 1rem 1rem; }
+      pre { font-size: 0.78rem; padding: 0.8rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="paper-bg"></div>
+
+<!-- 裝飾元素 -->
+<span class="deco-star">✦</span>
+<span class="deco-star">✧</span>
+<span class="deco-star">✦</span>
+<span class="deco-star">✧</span>
+<span class="deco-star">✦</span>
+
+<span class="deco-cloud">☁</span>
+<span class="deco-cloud">☁</span>
+
+<span class="deco-note">📋</span>
+<span class="deco-note">📌</span>
+
+<span class="deco-heart">♥</span>
+<span class="deco-heart">♥</span>
+
+<div class="container">
+
+<header>
+  <h1>JavaScript 基礎概念筆記</h1>
+  <p>0417 作業整理 — 10 個 JS 核心主題</p>
+  <p><a href="https://chatgpt.com/share/6a018fbb-3c2c-83e9-9962-3a4f8bd589b1" target="_blank">ChatGPT 對話紀錄</a> · 使用 opencode 與 ChatGPT 協助完成</p>
+</header>
+
+<div class="card">
+  <div class="card-header">
+    <span class="num">1</span>
+    <h2>物件屬性存取</h2>
+    <span class="tag">Object Property Access</span>
+  </div>
+  <div class="card-body">
+    <p>從物件中取得屬性值，有兩種寫法：<strong>點符號</strong>（<code>obj.key</code>）與<strong>中括號</strong>（<code>obj["key"]</code>）。</p>
+<pre><span class="kw">let</span> post = { <span class="obj">id</span>: <span class="num">1</span>, <span class="obj">title</span>: <span class="str">"Hello World"</span> };
+<span class="fn">console.log</span>(post.title);      <span class="cm">// "Hello World"</span>
+<span class="fn">console.log</span>(post[<span class="str">"title"</span>]);  <span class="cm">// "Hello World"</span></pre>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="num">2</span>
+    <h2>物件解構賦值</h2>
+    <span class="tag">Object Destructuring</span>
+  </div>
+  <div class="card-body">
+    <p>從 <code>req.body</code> 中直接取出 <code>title</code> 與 <code>content</code>，不必一個個寫 <code>req.body.title</code>。</p>
+<pre><span class="kw">const</span> req = { body: { <span class="obj">title</span>: <span class="str">"JS教學"</span>, <span class="obj">content</span>: <span class="str">"內容在此"</span> } };
+<span class="kw">const</span> { title, content } = req.body;
+<span class="fn">console.log</span>(title);   <span class="cm">// "JS教學"</span></pre>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="num">3</span>
+    <h2>陣列遍歷 &amp; 字串拼接</h2>
+    <span class="tag">forEach / Template Literals</span>
+  </div>
+  <div class="card-body">
+    <p>用 <code>forEach</code> 跑過文章陣列，把每一筆資料拼成 HTML 字串，這是動態產生網頁列表的核心技巧。</p>
+<pre><span class="kw">const</span> posts = [{ <span class="obj">id</span>: <span class="num">1</span>, <span class="obj">t</span>: <span class="str">"A"</span> }, { <span class="obj">id</span>: <span class="num">2</span>, <span class="obj">t</span>: <span class="str">"B"</span> }];
+<span class="kw">let</span> html = <span class="str">""</span>;
+posts.<span class="fn">forEach</span>(post => {
+  html += <span class="str">`&lt;div&gt;${post.t}&lt;/div&gt;`</span>;
+});
+<span class="fn">console.log</span>(html);  <span class="cm">// "&lt;div&gt;A&lt;/div&gt;&lt;div&gt;B&lt;/div&gt;"</span></pre>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="num">4</span>
+    <h2>動態參數 / 字典</h2>
+    <span class="tag">URL Params</span>
+  </div>
+  <div class="card-body">
+    <p>模擬 Express 的 <code>req.params</code>——先建立空物件，再用中括號動態新增屬性，對應 URL 中的 <code>:id</code> 參數。</p>
+<pre><span class="kw">let</span> params = {};
+params[<span class="str">"id"</span>] = <span class="num">99</span>;
+<span class="fn">console.log</span>(params);     <span class="cm">// { id: 99 }</span>
+<span class="fn">console.log</span>(params.id); <span class="cm">// 99</span></pre>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="num">5</span>
+    <h2>錯誤優先回呼</h2>
+    <span class="tag">Error-First Callback</span>
+  </div>
+  <div class="card-body">
+    <p>非同步函數的第一個參數保留給錯誤（<code>err</code>），第二個參數才是真正的資料。呼叫端用 <code>if (err)</code> 判斷是否成功。</p>
+<pre><span class="kw">function</span> <span class="fn">fetchData</span>(id, callback) {
+  <span class="kw">const</span> fakeData = { <span class="obj">id</span>: id, <span class="obj">status</span>: <span class="str">"success"</span> };
+  callback(<span class="kw">null</span>, fakeData);
+}
+
+<span class="fn">fetchData</span>(<span class="num">101</span>, (err, data) => {
+  <span class="kw">if</span> (err) <span class="fn">console.log</span>(<span class="str">"錯誤："</span> + err);
+  <span class="kw">else</span>    <span class="fn">console.log</span>(<span class="str">"成功："</span>, data);
+});</pre>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="num">6</span>
+    <h2>JSON 解析</h2>
+    <span class="tag">Parsing JSON</span>
+  </div>
+  <div class="card-body">
+    <p><code>JSON.parse()</code> 把後端收到的 JSON 字串變成真正的 JavaScript 物件，才能存取裡面的屬性。</p>
+<pre><span class="kw">const</span> jsonStr = <span class="str">'{"title": "Post 1", "tags": ["js", "node"]}'</span>;
+<span class="kw">let</span> obj = <span class="fn">JSON.parse</span>(jsonStr);
+<span class="fn">console.log</span>(obj);        <span class="cm">// { title: "Post 1", tags: ["js","node"] }</span>
+<span class="fn">console.log</span>(obj.tags[<span class="num">1</span>]); <span class="cm">// "node"</span></pre>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="num">7</span>
+    <h2>模擬資料庫查詢</h2>
+    <span class="tag">Simulating DB Query</span>
+  </div>
+  <div class="card-body">
+    <p>模擬 <code>db.get(sql, params, callback)</code> 的流程——傳入 SQL 與參數，透過回呼拿到查詢結果（<code>row</code>）。</p>
+<pre><span class="kw">function</span> <span class="fn">fakeGet</span>(sql, params, callback) {
+  callback(<span class="kw">null</span>, { <span class="obj">id</span>: <span class="num">1</span>, <span class="obj">title</span>: <span class="str">"掌握 JS 函數"</span> });
+}
+
+fakeGet(<span class="str">"SELECT * FROM posts WHERE id = ?"</span>, [<span class="num">1</span>], (err, row) => {
+  <span class="kw">if</span> (err) <span class="fn">console.error</span>(<span class="str">"查詢失敗"</span>);
+  <span class="kw">else</span>    <span class="fn">console.log</span>(<span class="str">"標題："</span>, row.title);
+});</pre>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="num">8</span>
+    <h2>樣板字串邏輯運算</h2>
+    <span class="tag">Template Literals with Logic</span>
+  </div>
+  <div class="card-body">
+    <p>在反引號 <code>`...`</code> 的 <code>${}</code> 裡可以直接寫條件判斷，決定輸出的內容。</p>
+<pre><span class="kw">let</span> user = <span class="str">"Guest"</span>;
+<span class="kw">let</span> html = <span class="str">`&lt;h1&gt;Welcome, ${user ? user : "Stranger"}&lt;/h1&gt;`</span>;
+<span class="fn">console.log</span>(html);  <span class="cm">// "&lt;h1&gt;Welcome, Guest&lt;/h1&gt;"</span></pre>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="num">9</span>
+    <h2>字串截短 / 切片</h2>
+    <span class="tag">substring</span>
+  </div>
+  <div class="card-body">
+    <p>用 <code>substring(0, n)</code> 擷取前 n 個字元，再加上 <code>...</code> 做出「閱讀更多」的效果，常見於文章列表。</p>
+<pre><span class="kw">const</span> contents = [<span class="str">"Very long content here"</span>, <span class="str">"Another long content"</span>];
+contents.<span class="fn">forEach</span>(c => {
+  <span class="fn">console.log</span>(c.<span class="fn">substring</span>(<span class="num">0</span>, <span class="num">10</span>) + <span class="str">"..."</span>);
+});
+<span class="cm">// "Very long ..."</span>
+<span class="cm">// "Another Ve..."</span></pre>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="num">10</span>
+    <h2>錯誤優先回呼模式</h2>
+    <span class="tag">if (err) return</span>
+  </div>
+  <div class="card-body">
+    <p>若發生錯誤，<code>callback(err)</code> 後加上 <code>return</code> 中斷後續執行，確保成功邏輯不會在錯誤時被誤觸。</p>
+<pre><span class="kw">function</span> <span class="fn">checkAdmin</span>(role, callback) {
+  <span class="kw">if</span> (role !== <span class="str">"admin"</span>) { callback(<span class="str">"Access Denied"</span>); <span class="kw">return</span>; }
+  callback(<span class="kw">null</span>, <span class="str">"Welcome"</span>);
+}
+
+<span class="fn">checkAdmin</span>(<span class="str">"user"</span>, (err, msg) => {
+  <span class="kw">if</span> (err) { <span class="fn">console.log</span>(<span class="str">"錯誤："</span>, err); <span class="kw">return</span>; }
+  <span class="fn">console.log</span>(<span class="str">"成功："</span>, msg);
+});</pre>
+  </div>
+</div>
+
+<footer>
+  <p>0417 作業 · JavaScript 基礎概念整理</p>
+</footer>
+
+</div>
+</body>
+</html>
